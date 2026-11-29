@@ -16,6 +16,4 @@ if(email === req.body.email && password === req.body.password){
 else{res.send(false)}
 
 })
-app.listen(3000,function(){
-    console.log("Server Started....")
-})
+module.exports = app
