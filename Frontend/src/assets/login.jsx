@@ -34,7 +34,7 @@ function Login() {
         Check()
    }
     function Check() {
-      let loginpage = axios.post("https://loginpage-cs8g.vercel.app/", { "email": email, "password": pass })
+      let loginpage = axios.post("https://loginpage-n8gy.vercel.app/", { "email": email, "password": pass })
       loginpage.then(function (data) {
          if (data.data === true) {
             Navigate("/success")
