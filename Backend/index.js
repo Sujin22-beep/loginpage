@@ -1,7 +1,7 @@
 const express = require("express")
 const cors = require("cors")
 const app = express()
-app.use(cors())
+app.use(cors({origin:"https://loginpage-twwb.vercel.app/"}))
 let email = "sujin22@gmail.com"
 let password = "Sujin.s22"
 app.use(express.json())
