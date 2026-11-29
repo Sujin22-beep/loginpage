@@ -16,9 +16,9 @@ app.get("/", function(req, res) {
 });
 app.post("/",function(req,res){
 if(email === req.body.email && password === req.body.password){
-    res.send(true)
+    res.json({success : true})
 }
-else{res.send(false)}
+else{res.send({success :false})}
 
 })
 app.listen(3000,function(){
