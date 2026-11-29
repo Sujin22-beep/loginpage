@@ -1,24 +1,19 @@
 const express = require("express")
 const cors = require("cors")
 const app = express()
-app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://loginpage-seven-nu.vercel.app"
-    ]
-}))
+app.use(cors())
 let email = "sujin22@gmail.com"
 let password = "Sujin.s22"
 app.use(express.json())
 app.use(express.urlencoded({extended:true}))
 app.get("/", function(req, res) {
-    res.send("Backend is running successfully!");
-});
+    res.send("Backend is running successfully!")
+})
 app.post("/",function(req,res){
 if(email === req.body.email && password === req.body.password){
-    res.json({success : true})
+    res.json(true)
 }
-else{res.send({success :false})}
+else{res.json(false)}
 
 })
 app.listen(3000,function(){

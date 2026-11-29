@@ -34,13 +34,13 @@ function Login() {
         Check()
    }
     function Check() {
-      let loginpage = axios.post("https://loginpage-55bj.vercel.app/", { "email": email, "password": pass })
+      
+      let loginpage = axios.post("http://localhost:3000", { "email": email, "password": pass })
       loginpage.then(function (data) {
-         if (data.data.success === true) {
+         if (data.data === true) {
             Navigate("/success")
          }
          
-        
       })
        
    }
@@ -51,6 +51,6 @@ function Login() {
          <form method="post" onSubmit={handlelogin} ><label> Your Email:</label><br></br><input onChange={handleemail} name="email" type="text" placeholder="Enter yout email" className="border-1 rounded border-gray-500 p-1 mt-2 mb-3"></input><br></br>
             <label>Password:</label><br></br><input onChange={handlepass} type="password" name="password" className="border-1 rounded-sm border-gray-500 p-1 mt-2" placeholder="Enter your password"></input>
             <p className="text-red-600">{err}</p>
-            <button  className="bg-black text-white mt-5 w-70 border-0 p-2 w-20 rounded-2xl hover:bg-gray-800 active:scale-95">Login</button></form></div></div >)
+            <button onClick={Check} className="bg-black text-white mt-5 w-70 border-0 p-2 w-20 rounded-2xl hover:bg-gray-800 active:scale-95">Login</button></form></div></div >)
 }
 export default Login
