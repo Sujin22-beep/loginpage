@@ -1,7 +1,7 @@
 const express = require("express")
 const cors = require("cors")
 const app = express()
-app.use(cors({origin:"https://loginpage-twwb.vercel.app/"}))
+app.use(cors({origin:"https://loginpage-twwb.vercel.app"}))
 let email = "sujin22@gmail.com"
 let password = "Sujin.s22"
 app.use(express.json())
@@ -11,9 +11,9 @@ app.get("/", function(req, res) {
 })
 app.post("/",function(req,res){
 if(email === req.body.email && password === req.body.password){
-    res.json(true)
+    res.send(true)
 }
-else{res.json(false)}
+else{res.send(false)}
 
 })
 app.listen(3000,function(){
