@@ -4,7 +4,7 @@ const app = express()
 app.use(cors({
     origin: [
         "http://localhost:5173",
-        "https://loginpage-seven-nu.vercel.app/"
+        "https://loginpage-seven-nu.vercel.app"
     ]
 }))
 let email = "sujin22@gmail.com"
