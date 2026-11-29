@@ -1,0 +1,18 @@
+const express = require("express")
+const cors = require("cors")
+const app = express()
+app.use(cors())
+let email = "sujin22@gmail.com"
+let password = "Sujin.s22"
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
+app.post("/",function(req,res){
+if(email === req.body.email && password === req.body.password){
+    res.send(true)
+}
+else{res.send(false)}
+
+})
+app.listen(3000,function(){
+    console.log("Server Started....")
+})
