@@ -1,7 +1,12 @@
 const express = require("express")
 const cors = require("cors")
 const app = express()
-app.use(cors())
+app.use(cors({
+    origin: [
+        "http://localhost:5173",
+        "https://your-frontend.vercel.app"
+    ]
+}))
 let email = "sujin22@gmail.com"
 let password = "Sujin.s22"
 app.use(express.json())
