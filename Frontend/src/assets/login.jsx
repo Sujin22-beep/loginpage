@@ -34,17 +34,16 @@ function Login() {
         Check()
    }
     function Check() {
-      let loginpage = axios.post("https://loginpage-n8gy.vercel.app/", { "email": email, "password": pass })
-      loginpage.then(function (data) {
+       axios.post("https://loginpage-ll92.vercel.app/", { "email": email, "password": pass })
+      .then(function (data) {
          if (data.data === true) {
+             console.log("Backend response:", data.data)
             Navigate("/success")
-         }
-         
-      })}
-      
-      
+         }         
+      }).catch(function(error){console.log("Login error:", error)
+        seterr("Server connection failed")})}
        
-   
+       
    return (<div className="min-h-screen w-full bg-cover bg-center bg-no-repeat flex items-center justify-center p-4" style={{ backgroundImage: `url(${bgimg})` }}>
 
       <div className="w-90  opacity-65 bg-blue-300/80 p-9 text-2xl rounded-2xl "  ><h1 className="text-3xl mb-2"> Welcome !</h1>
